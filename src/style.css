@@ -811,15 +811,6 @@ body
     background: #8d1c28;
 }
 
-.publications_note{
-    margin-top: 28px;
-    color: rgba(255, 255, 255, 0.42);
-    font-family: "Avenir Next", Avenir, sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.04em;
-    text-align: center;
-}
-
 .publications_controls{
     display: flex;
     align-items: center;
