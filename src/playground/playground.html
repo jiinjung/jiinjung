@@ -2,181 +2,176 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="playground.css" type="text/css"/>
-    <link href="../output.css" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css">
-    <title> Play Ground </title>
+    <title>Playground · Ji-In Jung</title>
+    <link rel="stylesheet" href="playground.css">
+    <link rel="icon" type="image/png" href="../images/web/jiin-favicon.png">
 </head>
 <body>
-    <div id="menubar" class="menubar" onclick="hideSideNav()">
-        <h1 class ="menubar_text"> ◀️ </h1>
+    <a class="playground_home" href="../" aria-label="Home">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <path d="M4.5 11.2 12 4.8l7.5 6.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7.2 10.6V19h9.6v-8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="playground_home_label">Home</span>
+    </a>
+
+    <button id="menubar" class="menubar" type="button" aria-label="Toggle playground menu" aria-controls="playground-sidenav" aria-expanded="false">
+        <span class="menubar_text" aria-hidden="true">›</span>
+    </button>
+
+    <nav id="playground-sidenav" class="sidenav" aria-label="Playground experiments">
+        <button type="button" class="thumbnail_div is-selected" data-src="https://01-render-moon.vercel.app" aria-pressed="true">
+            <img class="thumbnail_img" src="thumbnail/moonRender.jpg" alt="">
+            <span class="thumbnail_text">
+                <strong>Moon</strong>
+                <span>#moon #mare #koreanversion</span>
+            </span>
+        </button>
+        <button type="button" class="thumbnail_div" data-src="apps/zjiderveldPlot.html" aria-pressed="false">
+            <img class="thumbnail_img" src="thumbnail/zjiderveld.jpg" alt="">
+            <span class="thumbnail_text">
+                <strong>Zijderveld Plot</strong>
+                <span>#zjiderveldplot #vectorenddiagram #paleomagnetism</span>
+            </span>
+        </button>
+        <button type="button" class="thumbnail_div" data-src="https://stanfordpmaglab.vercel.app" aria-pressed="false">
+            <img class="thumbnail_img" src="thumbnail/stanfordpaleomagnetism.jpg" alt="">
+            <span class="thumbnail_text">
+                <strong>Stanford Paleomagnetism Lab</strong>
+                <span>#paleomagnetismLab #stanford #magneticallyshieldedroom</span>
+            </span>
+        </button>
+        <button type="button" class="thumbnail_div" data-src="https://justforfun-sigma.vercel.app/" aria-pressed="false">
+            <img class="thumbnail_img" src="thumbnail/displacementmap.jpg" alt="">
+            <span class="thumbnail_text">
+                <strong>Displacement maps</strong>
+                <span>#displacementmaps #mars #moon #lookatthatOlympusMons</span>
+            </span>
+        </button>
+        <button type="button" class="thumbnail_div" data-src="apps/internalstructure.html" aria-pressed="false">
+            <img class="thumbnail_img" src="thumbnail/internalStructure.jpg" alt="">
+            <span class="thumbnail_text">
+                <strong>Inner planets</strong>
+                <span>#innerplanets #internal structure #core #matle #crust</span>
+            </span>
+        </button>
+        <button type="button" class="thumbnail_div" data-src="apps/sphericalHarmonics.html" aria-pressed="false">
+            <img class="thumbnail_img" src="thumbnail/sphericalHarmonics.jpg" alt="">
+            <span class="thumbnail_text">
+                <strong>Spherical harmonics</strong>
+                <span>#sphericalHarmonics #dipole #quadrupole #octupole</span>
+            </span>
+        </button>
+        <button type="button" class="thumbnail_div" data-src="apps/apollogame.html" aria-pressed="false">
+            <img class="thumbnail_img" src="thumbnail/apollogame.jpg" alt="">
+            <span class="thumbnail_text">
+                <strong>Apollo 15</strong>
+                <span>#Apollo15 #landingsite #AImadegame #collectrocksamples #avoidrabbits</span>
+            </span>
+        </button>
+        <button type="button" class="thumbnail_div" data-src="apps/microscopy.html" aria-pressed="false">
+            <img class="thumbnail_img" src="thumbnail/microscopy.jpg" alt="">
+            <span class="thumbnail_text">
+                <strong>Microscopy</strong>
+                <span>#samplepreparation #laboratory #extraterrestrialmaterials</span>
+            </span>
+        </button>
+        <button type="button" class="thumbnail_div" data-src="apps/aresian.html" aria-pressed="false">
+            <img class="thumbnail_img" src="thumbnail/aresian.jpg" alt="">
+            <span class="thumbnail_text">
+                <strong>Aresian</strong>
+                <span>#mars #capybara #galecrater #topography #metaverse</span>
+            </span>
+        </button>
+        <button type="button" class="thumbnail_div" data-src="apps/dakku.html" aria-pressed="false">
+            <img class="thumbnail_img" src="thumbnail/dakku.png" alt="">
+            <span class="thumbnail_text">
+                <strong>Dakku</strong>
+                <span>#dakku(다꾸) #journal #scrapbook #crafts #spacetheme</span>
+            </span>
+        </button>
+        <button type="button" class="thumbnail_div" data-src="https://lydia.vercel.app" aria-pressed="false">
+            <img class="thumbnail_img" src="thumbnail/lydia.jpg" alt="">
+            <span class="thumbnail_text">
+                <strong>Lydia</strong>
+                <span>#bust #lydia #3d #art</span>
+            </span>
+        </button>
+        <button type="button" class="thumbnail_div" data-src="apps/eve.html" aria-pressed="false">
+            <img class="thumbnail_img" src="thumbnail/eve.jpg" alt="">
+            <span class="thumbnail_text">
+                <strong>Eve</strong>
+                <span>#bust #eve #3d #art</span>
+            </span>
+        </button>
+        <button type="button" class="thumbnail_div" data-src="apps/labsetting.html" aria-pressed="false">
+            <img class="thumbnail_img" src="thumbnail/sampleprep.jpg" alt="">
+            <span class="thumbnail_text">
+                <strong>Lab setting</strong>
+                <span>#underconstruction #samplepreparation #laboratory</span>
+            </span>
+        </button>
+        <button type="button" class="thumbnail_div" data-src="apps/rabbitGo.html" aria-pressed="false">
+            <img class="thumbnail_img" src="thumbnail/rabbitgo.png" alt="">
+            <span class="thumbnail_text">
+                <strong>Rabbit Go</strong>
+                <span>#underconstruction #rabbit #sciencegame #speedgame</span>
+            </span>
+        </button>
+    </nav>
+
+    <div class="appContainer">
+        <iframe title="Moon" src="https://01-render-moon.vercel.app" allowfullscreen></iframe>
     </div>
 
-    <div class="sidenav">
+    <script>
+        const frame = document.querySelector(".appContainer iframe");
+        const thumbnails = [...document.querySelectorAll(".thumbnail_div")];
+        const menubar = document.getElementById("menubar");
+        const sidenav = document.getElementById("playground-sidenav");
+        const menubarText = menubar.querySelector(".menubar_text");
+        const mobileQuery = window.matchMedia("(max-width: 700px)");
 
-        <div class="thumbnail_div" onclick="changeContent_src('https://01-render-moon.vercel.app')">
-            <img src="thumbnail/moonRender.jpg" class="thumbnail_img">
-            <div class ="thumbnail_text">
-                <h1> #moon #mare #koreanversion</h1>
-        </div>
-        </div>    
+        const setSidebarOpen = (open) => {
+            sidenav.classList.toggle("is-open", open);
+            menubar.classList.toggle("is-open", open);
+            menubar.setAttribute("aria-expanded", String(open));
+            menubarText.textContent = open ? "‹" : "›";
+            document.body.classList.toggle("sidenav-open", open && mobileQuery.matches);
+        };
 
-        <div class="thumbnail_div" onclick="changeContent_html('apps/zjiderveldPlot.html')" >
-        <img src="thumbnail/zjiderveld.jpg" class="thumbnail_img">
-        <div class ="thumbnail_text">
-            <h1> #zjiderveldplot #vectorenddiagram #paleomagnetism </h1>
-        </div>
-        </div>
-  
-        <div class="thumbnail_div" onclick="changeContent_src('https://stanfordpmaglab.vercel.app')">
-        <img src="thumbnail/stanfordpaleomagnetism.jpg" class="thumbnail_img">
-        <div class ="thumbnail_text">
-            <h1> #paleomagnetismLab #stanford #magneticallyshieldedroom </h1>
-        </div>
-        </div>
+        const selectThumbnail = (button) => {
+            thumbnails.forEach((item) => {
+                const selected = item === button;
+                item.classList.toggle("is-selected", selected);
+                item.setAttribute("aria-pressed", String(selected));
+            });
+            frame.title = button.querySelector("strong").textContent;
+            frame.src = button.dataset.src;
+            if (mobileQuery.matches) setSidebarOpen(false);
+        };
 
-        <div class="thumbnail_div" onclick="changeContent_src('https://justforfun-sigma.vercel.app/')" >
-        <img src="thumbnail/displacementmap.jpg" class="thumbnail_img">
-        <div class ="thumbnail_text">
-            <h1> #displacementmaps #mars #moon #lookatthatOlympusMons</h1>
-        </div>
-        </div>
+        thumbnails.forEach((button) => {
+            button.addEventListener("click", () => selectThumbnail(button));
+        });
 
-        <div class="thumbnail_div" onclick="changeContent_src('apps/internalstructure.html')" >
-        <img src="thumbnail/internalStructure.jpg" class="thumbnail_img">
-        <div class ="thumbnail_text">
-            <h1> #innerplanets #internal structure #core #matle #crust </h1>
-        </div>
-        </div>
+        menubar.addEventListener("click", () => {
+            if (mobileQuery.matches) setSidebarOpen(!sidenav.classList.contains("is-open"));
+        });
 
-        <div class="thumbnail_div" onclick="changeContent_src('apps/sphericalHarmonics.html')" >
-            <img src="thumbnail/sphericalHarmonics.jpg" class="thumbnail_img">
-            <div class ="thumbnail_text">
-                <h1> #sphericalHarmonics #dipole #quadrupole #octupole  </h1>
-            </div>
-            </div>
+        const syncChrome = () => {
+            menubar.hidden = !mobileQuery.matches;
+            if (!mobileQuery.matches) {
+                document.body.classList.remove("sidenav-open");
+                menubar.classList.remove("is-open");
+                sidenav.style.display = "";
+            }
+        };
 
-        <div class="thumbnail_div" onclick="changeContent_src('apps/apollogame.html')" >
-            <img src="thumbnail/apollogame.jpg" class="thumbnail_img">
-            <div class ="thumbnail_text">
-                <h1> #Apollo15 #landingsite #AImadegame #collectrocksamples #avoidrabbits  </h1>
-            </div>
-            </div>
-
-
-        <div class="thumbnail_div" onclick="changeContent_src('apps/microscopy.html')" >
-            <img src="thumbnail/microscopy.jpg" class="thumbnail_img">
-            <div class ="thumbnail_text">
-                <h1> #samplepreparation #laboratory #extraterrestrialmaterials </h1>
-            </div>
-            </div>
-    
-        <div class="thumbnail_div" onclick="changeContent_html('apps/aresian.html')">
-            <img src="thumbnail/aresian.jpg" class="thumbnail_img">
-            <div class ="thumbnail_text">
-                <h1> #mars #capybara #galecrator #topography #metaverse </h1>
-            </div>
-            </div>
-
-
-        <div class="thumbnail_div" onclick="changeContent_src('apps/dakku.html')" >
-            <img src="thumbnail/dakku.png" class="thumbnail_img">
-            <div class ="thumbnail_text">
-                <h1> #dakku(다꾸) #journal #scrapbook #crafts #spacetheme </h1>
-            </div>
-            </div>
-    
-
-        <div class="thumbnail_div" onclick="changeContent_src('https://lydia.vercel.app')">
-        <img src="thumbnail/lydia.jpg" class="thumbnail_img">
-        <div class ="thumbnail_text">
-            <h1> #bust #lydia #3d #art</h1>
-        </div>
-        </div>
-
-        <div class="thumbnail_div" onclick="changeContent_html('apps/eve.html')">
-        <img src="thumbnail/eve.jpg" class="thumbnail_img">
-        <div class ="thumbnail_text">
-            <h1> #bust #eve #3d #art</h1>
-        </div>
-        </div>
-
-
-        <div class="thumbnail_div" onclick="changeContent_src('apps/labsetting.html')" >
-            <img src="thumbnail/sampleprep.jpg" class="thumbnail_img">
-            <div class ="thumbnail_text">
-                <h1> #underconstruction #samplepreparation #laboratory </h1>
-            </div>
-            </div>
-    
- 
-
-        <div class="thumbnail_div" onclick="changeContent_html('apps/rabbitGo.html')">
-        <img src="thumbnail/rabbitgo.png" class="thumbnail_img">
-        <div class ="thumbnail_text">
-            <h1>  #underconstruction #rabbit #sciencegame #speedgame </h1>
-        </div>
-        </div>
-
-
-
-    </div>
-
-    <div class = "appContainer"> <!-- style="margin-left:400px; width: 100%; height: 900px; touch-action: none;"> -->
-    <!-- <div style="margin-left:350px; width: 1400px; height: 900px;touch-action: none;"> -->
-        <iframe  frameborder="0" allowfullscreen  width="100%" height="100%"></iframe>
-    </div>
+        syncChrome();
+        setSidebarOpen(false);
+        mobileQuery.addEventListener("change", syncChrome);
+    </script>
 </body>
-
-<script type="text/javascript">
-
-
-    function getCurrentURL () {
-        return window.location.href
-    }
-
-    const url = getCurrentURL()
-
-    function changeContent_html(path){
-        var iframe = document.querySelector('iframe');
-        iframe.src =  url.replace('playground.html', path);
-    }
-
-    function changeContent_src(url){
-        // find the iframe and change the src
-        var iframe = document.querySelector('iframe');
-        iframe.src = url;
-    }
-
-    function hideSideNav(){
-        var menubar = document.querySelector('.menubar_text');
-        var sidenav = document.querySelector('.sidenav');
-        if (menubar.innerHTML == "▶️"){
-            sidenav.style.display = "block";
-            menubar.innerHTML = "◀️";
-        }else{
-            sidenav.style.display = "none";
-            menubar.innerHTML = "▶️";
-        }
-    }
-
-    //menubar only appear when the screen is small
-
-    const menubar = document.getElementById("menubar");
-    if (window.innerWidth > 500){
-        // show menubar
-        menubar.style.display = "none";
-    } else {
-        // hide menubar
-        menubar.style.display = "block";
-    }
-
-
-
-</script>
-
-
-
 </html>
