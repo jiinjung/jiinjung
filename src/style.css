@@ -361,6 +361,21 @@ body
     text-wrap: balance;
 }
 
+
+.arrow_ne{
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    margin-left: 0.28em;
+    vertical-align: -0.08em;
+    flex: none;
+}
+
+.hero_button .arrow_ne,
+.playground_more_card .arrow_ne{
+    margin-left: 0;
+}
+
 .hero_button{
     display: inline-flex;
     align-items: center;
@@ -1155,9 +1170,9 @@ body
     text-transform: uppercase;
 }
 
-.playground_more_card span:last-child{
-    font-family: "Avenir Next", Avenir, sans-serif;
-    font-size: 0.7em;
+.playground_more_card .arrow_ne{
+    width: 0.72em;
+    height: 0.72em;
 }
 
 .playground_media{
