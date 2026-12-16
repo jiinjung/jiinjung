@@ -149,6 +149,12 @@
         const menubarText = menubar.querySelector(".menubar_text");
         const mobileQuery = window.matchMedia("(max-width: 700px)");
 
+        // Each card gets a shareable slug from its title, e.g. #moonlit-tea-house
+        thumbnails.forEach((button) => {
+            const title = button.querySelector("strong").textContent;
+            button.dataset.slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        });
+
         const setSidebarOpen = (open) => {
             sidenav.classList.toggle("is-open", open);
             menubar.classList.toggle("is-open", open);
@@ -157,7 +163,7 @@
             document.body.classList.toggle("sidenav-open", open && mobileQuery.matches);
         };
 
-        const selectThumbnail = (button) => {
+        const selectThumbnail = (button, updateUrl = true) => {
             thumbnails.forEach((item) => {
                 const selected = item === button;
                 item.classList.toggle("is-selected", selected);
@@ -165,6 +171,7 @@
             });
             frame.title = button.querySelector("strong").textContent;
             frame.src = button.dataset.src;
+            if (updateUrl) history.replaceState(null, "", "#" + button.dataset.slug);
             if (mobileQuery.matches) setSidebarOpen(false);
         };
 
@@ -188,6 +195,17 @@
         syncChrome();
         setSidebarOpen(false);
         mobileQuery.addEventListener("change", syncChrome);
+
+        // Open the experiment named in the link, so a shared URL lands on it
+        const openFromHash = () => {
+            const slug = decodeURIComponent(location.hash.slice(1));
+            const match = thumbnails.find((button) => button.dataset.slug === slug);
+            if (!match) return;
+            selectThumbnail(match, false);
+            match.scrollIntoView({ block: "center" });
+        };
+        openFromHash();
+        window.addEventListener("hashchange", openFromHash);
 
         const findForm = document.querySelector(".playground_find");
         const findInput = findForm.querySelector("input");
