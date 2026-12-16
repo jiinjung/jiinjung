@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lunar Mineral Mapper</title>
+<style>
+*{box-sizing:border-box}@font-face{font-family:nasalization;src:url(../../static/fonts/nasalization/nasalization-rg.otf)}body{margin:0;background:#000;color:#f7f5f0;font:15px "Avenir Next",Avenir,sans-serif;--ink:#f7f5f0;--line:#2a2622}h1,header strong,#rockName{font-family:nasalization,"Avenir Next",sans-serif;font-weight:400}
+header,main{max-width:1190px;margin:auto;padding:0 4%}header,.row,button,.modes,footer{display:flex;align-items:center;gap:9px}
+header{height:80px;justify-content:space-between;border-bottom:1px solid var(--line)}strong{font-size:19px;letter-spacing:-.7px}svg{flex:none}
+small,.micro,footer{font:12px "Avenir Next",Avenir,sans-serif;color:#b7b0a6}h1{font-size:clamp(30px,4vw,46px);font-weight:500;letter-spacing:-.052em;margin:0}
+.intro{justify-content:space-between;margin:32px 0 22px}button{cursor:pointer;background:#141210;border:1px solid #3a342e;border-radius:8px;padding:11px 16px;color:#f7f5f0;font:inherit;font-weight:500;justify-content:center}
+button:hover{background:#221e1b}button:disabled{opacity:.48;cursor:default}
+section{display:grid;grid-template-columns:1fr 320px;background:#000;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.viewer{min-width:0}.bar{justify-content:space-between;padding:14px 18px;min-height:66px;flex-wrap:wrap}
+.modes{background:#161311;padding:3px;border-radius:8px;gap:0}.modes button{padding:7px 12px;background:none;border:0;font-size:13px;border-radius:6px}
+.modes .active{background:#2c2824;box-shadow:none;color:#fff}
+#stage{position:relative;background:#000;display:grid;place-items:center;height:clamp(410px,55vh,630px)}
+#frame{position:relative;overflow:hidden;touch-action:none;--cut:47%;user-select:none;border-radius:50%;box-shadow:0 0 0 1px rgba(247,245,240,.28),0 0 0 10px #000,0 0 0 11px rgba(247,245,240,.14)}
+canvas{position:absolute;width:100%;height:100%;inset:0}#map{image-rendering:pixelated}#edges{image-rendering:auto}#handle{position:absolute;height:100%;width:1px;background:#f7f5f0;left:var(--cut);transform:translateX(-50%);display:grid;align-items:center}
+#handle b{background:#f7f5f0;color:#111;border-radius:50%;width:35px;line-height:35px;text-align:center;transform:translateX(-47%);box-shadow:0 2px 6px #0004;letter-spacing:3px;padding-left:3px}
+#slide{position:absolute;inset:0;opacity:0;width:100%;margin:0;cursor:ew-resize}#frame:focus-within{outline:2px solid #f7f5f0}
+.tag{position:absolute;top:18%;background:#000c;color:#f7f5f0;padding:6px 9px;border-radius:5px;font:11px "Avenir Next",sans-serif;letter-spacing:1px;pointer-events:none}
+#left{left:14px}#right{right:14px}aside{padding:23px;border-left:1px solid var(--line)}
+h2{font-size:19px;font-weight:500;letter-spacing:-.5px;margin:0}aside .row{justify-content:space-between}
+#legend{margin:18px 0 23px}.phase{display:grid;grid-template-columns:12px 56px 1fr 65px;align-items:center;gap:10px;height:35px;font-size:14px}
+.phase i{height:12px;border-radius:3px}.phase span{text-align:right;font:13px monospace}.phase div{height:5px;background:#2a2622;border-radius:4px;overflow:hidden}.phase b{display:block;height:100%;background:#f7f5f0}
+aside button{width:100%;margin-top:10px}#run{background:#f7f5f0;color:#111;border-color:transparent}#run:hover{background:#fff}
+#status{display:block;text-align:center;margin:15px 0 0;line-height:1.5;overflow-wrap:anywhere}
+#samples button{padding:2px;border-radius:7px}#samples img{width:40px;height:40px;border-radius:4px}#samples .chosen{border:2px solid #f7f5f0}
+footer{justify-content:space-between;margin:16px 0 30px;flex-wrap:wrap}#name{max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[hidden]{display:none!important}#alpha,#cutoff{accent-color:#f7f5f0;width:92px}
+@media(max-width:850px){section{grid-template-columns:1fr}aside{border:0;border-top:1px solid var(--line)}#stage{height:min(90vw,530px)}.intro{flex-wrap:wrap;margin-top:20px}header{height:64px}header small{font-size:10px}strong{font-size:16px}.bar{padding:10px}.intro button{font-size:14px}.bar small{font-size:11px}#size{margin-left:auto}}
+
+#open{border:1px dashed #5c564e;background:#141210;color:#f7f5f0;flex-wrap:wrap}
+#open small{font-size:11px}
+#stage.drag{outline:2px solid #f5e8a5;outline-offset:-2px}
+#settings{padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap;font-size:13px}
+@media(max-width:540px){.modes button{padding:7px 5px;font-size:12px}#open{width:100%}}
+
+#rockPanel,.threshold{padding:18px;border-top:1px solid var(--line)}
+#rockPanel{background:#000}
+#rockPanel .row,.threshold .row{justify-content:space-between;flex-wrap:wrap}
+#rockName{display:block;font-size:24px;font-weight:500;letter-spacing:-.6px;margin:9px 0}
+#rockPanel small,.threshold small{display:block;line-height:1.5}
+#rockPanel select{font:14px "Avenir Next",Avenir,sans-serif;padding:7px;border:1px solid #3a342e;border-radius:6px;background:#141210;color:#f7f5f0}
+#rockPanel button{margin:12px 0;font-size:14px}
+#votes{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:7px;margin:12px 0}
+#votes div{display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid #2a2622;padding:6px 0}
+#votes b{color:#f5e8a5}
+.threshold input{accent-color:var(--green)}
+#cutoff{width:100%;margin:12px 0;accent-color:#f7f5f0}
+#num{width:64px;padding:6px;border:1px solid #ccd7cf;border-radius:6px}
+
+#legend{margin:10px 0}.phase{height:31px}
+aside{padding:18px}#run{margin-top:0}#status{margin:9px 0 20px}
+</style>
+<header><div class="row"><svg width="34" height="34" viewBox="0 0 36 36" fill="#f7f5f0"><path d="M18 1 35 11 18 21 1 11Z"/><path d="m1 18 4-2.4L18 23l13-7.4 4 2.4-17 10Z" opacity=".72"/><path d="m1 25 4-2.4L18 30l13-7.4 4 2.4-17 10Z" opacity=".43"/></svg><strong>Lunar Mineral Mapper</strong></div><small>U-Net / SEM–BSE</small></header>
+<main>
+<div class="intro row"><h1>Mineral segmentation</h1>
+<button id="open"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12V2m-5 5 5-5 5 5M2 11v5h14v-5"/></svg>Upload image <small>or drop a BMP, PNG or JPEG</small></button><input type="file" id="file" hidden accept=".png,.bmp,.jpg,.jpeg"></div>
+<section>
+<div class="viewer">
+<div class="bar row"><div class="row"><span id="name"></span><small id="size"></small></div>
+<div class="modes"><button>Original</button><button class="active">Split</button><button>Overlay</button><button>Mask</button><button>Boundaries</button></div></div>
+<div id="stage"><div id="frame">
+<canvas id="base"></canvas><canvas id="map"></canvas><canvas id="edges" hidden></canvas>
+<div id="handle"><b>‹›</b></div><input id="slide" type="range" aria-label="Image comparison" value="47">
+<span class="tag" id="left">BSE</span><span class="tag" id="right">U-NET</span>
+</div></div>
+<div id="settings" class="row" hidden><small>Each side of a boundary matches its mineral class. Grains of the same class may merge.</small></div>
+<div class="bar row"><div class="row" id="samples"><small>Examples</small></div><label class="row" id="opacity" hidden>Opacity<input type="range" id="alpha" value="62"></label><small id="detail">Drag to compare</small></div>
+<div id="rockPanel">
+<div class="row"><h2>Rock type</h2><select id="method" aria-label="Rock classifier"><option value="-1">Most votes</option></select></div>
+<strong id="rockName">Run segmentation</strong>
+<small id="agreement"></small>
+<div id="votes"></div>
+
+<button id="rockSave" disabled>Save rock ID PNG</button>
+<small>0 Ilmenite · 1 Olivine · 2 Pigeonite · 255 Void<br>One rock type per image, applied to all non-void pixels.</small>
+</div></div>
+<aside><button id="run">Run segmentation</button><small role="status" id="status"></small><div class="threshold">
+<div class="row"><label><input type="checkbox" id="enable"> Add void by intensity</label><input id="num" type="number" min="0" max="255" value="20" aria-label="Void threshold"></div>
+<input type="range" min="0" max="255" value="20" id="cutoff" aria-label="Void intensity">
+<small id="cutInfo"></small></div><div class="row"><h2>Mineral classes</h2><small>Area %</small></div><div id="legend"></div>
+<button id="save"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 1v11m-5-5 5 5 5-5M2 12v4h14v-4"/></svg>Save mineral IDs PNG</button>
+<button id="outline" disabled>Save transparent boundaries PNG</button></aside>
+</section>
+<footer><span>Local processing · BMP, PNG, JPEG</span><span>UNet_1 · 256 px tiles · 64 px overlap</span></footer>
+</main><script type="module" src="app.mjs"></script>
+</html>

@@ -15,7 +15,7 @@ body{
 .playground_home{
     position: fixed;
     top: 16px;
-    left: calc((max(14vw, 228px) - 36px) / 2);
+    left: 14px;
     z-index: 50;
     display: grid;
     place-items: center;
@@ -66,6 +66,40 @@ body{
     opacity: 1;
 }
 
+
+
+
+.playground_find{
+    position: fixed;
+    top: 16px;
+    left: 58px;
+    z-index: 50;
+    width: calc(max(14vw, 228px) - 72px);
+}
+
+.playground_find_input{
+    width: 100%;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid rgba(244, 240, 234, 0.18);
+    border-radius: 18px;
+    color: #f4f0ea;
+    background: #050505;
+    font: 13px "Avenir Next", Avenir, sans-serif;
+    outline: none;
+}
+
+.playground_find_input::placeholder{
+    color: rgba(244, 240, 234, 0.45);
+}
+
+.playground_find_input:focus{
+    border-color: #8d2937;
+}
+
+.thumbnail_div.is-dimmed{
+    opacity: 0.38;
+}
 
 
 .menubar{
@@ -232,6 +266,18 @@ body{
         z-index: 9999;
         background: #171310;
     }
+
+    .playground_find{
+        display: none;
+    }
+
+    body.sidenav-open .playground_find{
+        display: block;
+        top: 14px;
+        left: 58px;
+        width: calc(min(228px, 82vw) - 72px);
+    }
+
 
     .playground_home_label{
         top: 50%;

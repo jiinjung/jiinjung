@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/magic/:path*",
+      "destination": "https://api.earthref.org/:path*"
+    }
+  ]
+}

@@ -151,61 +151,93 @@
 
     .menubar{
         position: relative;
-        width: 100vw;
-        height: 80px;
-        background: #00000077;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        background: transparent;
         touch-action: none;
         opacity: 1;
-        
         display: flex;
         flex-direction: row;
-        align-items: center;
+        align-items: flex-start;
         justify-content: space-between;
+        gap: 16px;
         z-index: 1;
+        box-sizing: border-box;
+    }
+
+    .menubar button{
+        display: none;
+    }
+
+    .menubar.has-result{
+        padding: 10px 12px;
+        background: rgba(17, 17, 17, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 4px;
+    }
+
+    #menubar,
+    #menubar2{
+        white-space: pre-line;
     }
 
     .menubarContainer{
-        position: absolute;
-        top: 100vh;
-        left: 0;
-        width: 100vw;
-        height: 0;
+        position: fixed;
+        left: 16px;
+        bottom: 12px;
+        top: auto;
+        width: min(720px, calc(100vw - 236px));
+        height: auto;
         font-family: Helvetica, Arial, sans-serif;
-        font-size: 15px;
-        line-height: 1.5em;
-        
+        font-size: 14px;
+        line-height: 1.45;
         color: white;
         display: flex;
-        flex-direction: column-reverse;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        z-index: 6;
+    }
+
+    .plot_notes{
+        position: relative;
+        left: auto;
+        bottom: auto;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        width: max-content;
+        max-width: 280px;
+        padding: 12px 14px;
+        background: rgba(17, 17, 17, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 4px;
     }
 
     .tutorial{
         position: relative;
-        top: 0vh;
-        width: 180px;
-        /* height: 50px; */
-        background: #00000077;
-        touch-action: none;
-        opacity: 1;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
+        width: auto;
+        background: transparent;
+        display: block;
         text-align: left;
         font-family: Helvetica, Arial, sans-serif;
+        font-size: 13px;
+        line-height: 1.5;
         z-index: 1;
-        padding: 10px;
-        border-radius: 1px;
+        padding: 0;
         color: #ffffff;
     }
 
     .credit{
         position: relative;
         display: block;
-        width: max-content;
-        margin-top: 6px;
-        padding: 8px 10px;
-        background: #00000077;
+        width: auto;
+        margin-top: 0;
+        padding: 0;
+        background: transparent;
         color: #ffffff;
         font-family: Helvetica, Arial, sans-serif;
         font-size: 13px;
@@ -218,7 +250,109 @@
     .credit:hover{
         color: #d7e8e8;
     }
-    </style>
+    
+    .magic_search{
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 8;
+        width: 340px;
+        margin: 0;
+    }
+
+    .magic_search_input{
+        width: 100%;
+        height: 44px;
+        padding: 0 14px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 4px;
+        color: #ffffff;
+        background: #00000077;
+        font: 16px Helvetica, Arial, sans-serif;
+        outline: none;
+    }
+
+    .magic_search_input::placeholder{
+        color: rgba(255, 255, 255, 0.55);
+    }
+
+    .magic_search_input:focus{
+        border-color: #ffffff;
+    }
+
+    .magic_meta{
+        margin-top: 8px;
+        padding: 10px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 4px;
+        color: #ffffff;
+        background: #111111;
+        font: 13px Helvetica, Arial, sans-serif;
+        line-height: 1.45;
+    }
+
+    .magic_meta strong{
+        display: block;
+        margin-bottom: 4px;
+        font-size: 15px;
+    }
+
+    .magic_meta p{
+        margin: 0;
+    }
+
+    .magic_meta p + p{
+        margin-top: 3px;
+    }
+
+    .magic_search_results{
+        position: absolute;
+        top: 50px;
+        left: 0;
+        z-index: 2;
+        width: 100%;
+        max-height: min(560px, 68vh);
+        overflow: auto;
+        background: #111111;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 4px;
+    }
+
+    .magic_search_results button{
+        display: block;
+        width: 100%;
+        padding: 10px 14px;
+        border: 0;
+        color: #ffffff;
+        background: transparent;
+        font: 15px Helvetica, Arial, sans-serif;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .magic_search_results button strong,
+    .magic_search_results button small{
+        display: block;
+    }
+
+    .magic_search_results button small,
+    .magic_search_note{
+        color: rgba(255, 255, 255, 0.62);
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .magic_search_note{
+        margin: 0;
+        padding: 8px 10px;
+    }
+
+    .magic_search_results button:hover,
+    .magic_search_results button:focus-visible{
+        background: #333333;
+        outline: none;
+    }
+</style>
 
 </head>
 
@@ -229,14 +363,20 @@
     <!-- make a div class options that comes to the front-->
     <div class ="options" style="z-index: 999; text-align: center; ">     </div>
 
-    <div class="tutorial">
-        click : point selection
-        <br>
-        space : calculation
-    </div>
-    <a class="credit" href="https://doi.org/10.1111/j.1365-246X.1980.tb02601.x" target="_blank" rel="noopener noreferrer">Based on Kirschvink (1980)</a>
-
+    <form class="magic_search" role="search">
+        <input class="magic_search_input" type="search" name="q" placeholder="Search MagIC" aria-label="Search MagIC specimens" autocomplete="off" enterkeyhint="search">
+        <div class="magic_search_results" hidden></div>
+        <div class="magic_meta" hidden></div>
+    </form>
     <div class="menubarContainer">
+        <div class="plot_notes">
+            <div class="tutorial">
+                click : point selection
+                <br>
+                space : calculation
+            </div>
+            <a class="credit" href="https://doi.org/10.1111/j.1365-246X.1980.tb02601.x" target="_blank" rel="noopener noreferrer">Based on Kirschvink (1980)</a>
+        </div>
         <div class="menubar ">
 
             <div id = "menubar">
@@ -276,19 +416,34 @@ import unSelectionSoundPath from "../static/sounds/unselect.wav"
 
 
 const ref = 50
-const scale = 1e7
+let scale = 1e7
 const rot = Math.PI / 2
 const rad = 180 / Math.PI
 const oriVec = new THREE.Vector3( 0, 0, 0 )
 const pcaAxis = new THREE.Vector3( 0, 1, 0 )
 
 // input your sample data here
-const sampledata = [{level : 0, x : -1.44e-06, y : 6.45e-07, z : -1.78e-06},{level : 1, x : -1.54e-06, y : 7.28e-07, z : -1.9e-06},{level : 2, x : -1.56e-06, y : 1.37e-06, z : -1.89e-06},{level : 3, x : -1.43e-06, y : 1.99e-06, z : -1.84e-06},{level : 4, x : -1.17e-06, y : 2.47e-06, z : -1.72e-06},{level : 5, x : -9.46e-07, y : 2.79e-06, z : -1.59e-06},{level : 6, x : -9.92e-07, y : 2.95e-06, z : -1.6e-06},{level : 7, x : -8.33e-07, y : 3.06e-06, z : -1.52e-06},{level : 8, x : -8.75e-07, y : 3.11e-06, z : -1.46e-06},{level : 9, x : -7.66e-07, y : 3.11e-06, z : -1.43e-06},{level : 10, x : -6.04e-07, y : 3e-06, z : -1.42e-06},{level : 11, x : -5.55e-07, y : 2.94e-06, z : -1.42e-06},{level : 12, x : -5.49e-07, y : 2.85e-06, z : -1.48e-06},{level : 13, x : -5.76e-07, y : 2.82e-06, z : -1.28e-06},{level : 14, x : -5.36e-07, y : 2.75e-06, z : -1.3e-06},{level : 15, x : -5.04e-07, y : 2.73e-06, z : -1.24e-06},{level : 16, x : -4.03e-07, y : 2.69e-06, z : -1.29e-06},{level : 17, x : -4.54e-07, y : 2.6e-06, z : -1.18e-06},{level : 18, x : -4.02e-07, y : 2.42e-06, z : -1.29e-06},{level : 19, x : -4.21e-07, y : 2.43e-06, z : -1.15e-06},{level : 20, x : -3.16e-07, y : 2.35e-06, z : -1.14e-06},{level : 22, x : -3.02e-07, y : 2.21e-06, z : -1.07e-06},{level : 24, x : -3.61e-07, y : 2.09e-06, z : -1.03e-06},{level : 26, x : -3.66e-07, y : 1.94e-06, z : -9.62e-07},{level : 28, x : -2.89e-07, y : 1.87e-06, z : -9.53e-07},{level : 30, x : -3.01e-07, y : 1.71e-06, z : -1.08e-06},{level : 32, x : -2.39e-07, y : 1.57e-06, z : -9.61e-07},{level : 34, x : -3.14e-07, y : 1.66e-06, z : -8.74e-07},{level : 36, x : -3.31e-07, y : 1.45e-06, z : -7.36e-07},{level : 38, x : -2.34e-07, y : 1.34e-06, z : -7.71e-07},{level : 40, x : -3.31e-07, y : 1.37e-06, z : -5.85e-07},{level : 42, x : -2.95e-07, y : 1.33e-06, z : -5.34e-07},{level : 44, x : -2.26e-07, y : 1.29e-06, z : -6.07e-07},{level : 46, x : -1.23e-07, y : 1.18e-06, z : -6.15e-07},{level : 48, x : -1.73e-07, y : 1.06e-06, z : -5.95e-07},{level : 50, x : -1.58e-07, y : 1.07e-06, z : -3.88e-07},{level : 52, x : -2.31e-07, y : 9.75e-07, z : -3.89e-07},{level : 54, x : -2e-07, y : 9.38e-07, z : -3.72e-07},{level : 56, x : -1.44e-07, y : 9.1e-07, z : -4.29e-07},{level : 58, x : -2.04e-07, y : 8.36e-07, z : -3.5e-07},{level : 60, x : -1.61e-07, y : 8.67e-07, z : -3.09e-07},{level : 65, x : -2.17e-07, y : 8.11e-07, z : -2.84e-07},{level : 70, x : -1.13e-07, y : 7.32e-07, z : -2.6e-07},{level : 75, x : -1.6e-07, y : 6.35e-07, z : -2.17e-07},{level : 80, x : -1.19e-07, y : 5.24e-07, z : -3.03e-07},{level : 85, x : -1.04e-07, y : 5.32e-07, z : -6.67e-08},{level : 90, x : -1.1e-07, y : 4.89e-07, z : -4.31e-08},{level : 95, x : -1.48e-07, y : 4.09e-07, z : -2.35e-07},{level : 100, x : -7.48e-08, y : 3.32e-07, z : -7.43e-08},];
+let sampledata = [{level : 0, x : -1.44e-06, y : 6.45e-07, z : -1.78e-06},{level : 1, x : -1.54e-06, y : 7.28e-07, z : -1.9e-06},{level : 2, x : -1.56e-06, y : 1.37e-06, z : -1.89e-06},{level : 3, x : -1.43e-06, y : 1.99e-06, z : -1.84e-06},{level : 4, x : -1.17e-06, y : 2.47e-06, z : -1.72e-06},{level : 5, x : -9.46e-07, y : 2.79e-06, z : -1.59e-06},{level : 6, x : -9.92e-07, y : 2.95e-06, z : -1.6e-06},{level : 7, x : -8.33e-07, y : 3.06e-06, z : -1.52e-06},{level : 8, x : -8.75e-07, y : 3.11e-06, z : -1.46e-06},{level : 9, x : -7.66e-07, y : 3.11e-06, z : -1.43e-06},{level : 10, x : -6.04e-07, y : 3e-06, z : -1.42e-06},{level : 11, x : -5.55e-07, y : 2.94e-06, z : -1.42e-06},{level : 12, x : -5.49e-07, y : 2.85e-06, z : -1.48e-06},{level : 13, x : -5.76e-07, y : 2.82e-06, z : -1.28e-06},{level : 14, x : -5.36e-07, y : 2.75e-06, z : -1.3e-06},{level : 15, x : -5.04e-07, y : 2.73e-06, z : -1.24e-06},{level : 16, x : -4.03e-07, y : 2.69e-06, z : -1.29e-06},{level : 17, x : -4.54e-07, y : 2.6e-06, z : -1.18e-06},{level : 18, x : -4.02e-07, y : 2.42e-06, z : -1.29e-06},{level : 19, x : -4.21e-07, y : 2.43e-06, z : -1.15e-06},{level : 20, x : -3.16e-07, y : 2.35e-06, z : -1.14e-06},{level : 22, x : -3.02e-07, y : 2.21e-06, z : -1.07e-06},{level : 24, x : -3.61e-07, y : 2.09e-06, z : -1.03e-06},{level : 26, x : -3.66e-07, y : 1.94e-06, z : -9.62e-07},{level : 28, x : -2.89e-07, y : 1.87e-06, z : -9.53e-07},{level : 30, x : -3.01e-07, y : 1.71e-06, z : -1.08e-06},{level : 32, x : -2.39e-07, y : 1.57e-06, z : -9.61e-07},{level : 34, x : -3.14e-07, y : 1.66e-06, z : -8.74e-07},{level : 36, x : -3.31e-07, y : 1.45e-06, z : -7.36e-07},{level : 38, x : -2.34e-07, y : 1.34e-06, z : -7.71e-07},{level : 40, x : -3.31e-07, y : 1.37e-06, z : -5.85e-07},{level : 42, x : -2.95e-07, y : 1.33e-06, z : -5.34e-07},{level : 44, x : -2.26e-07, y : 1.29e-06, z : -6.07e-07},{level : 46, x : -1.23e-07, y : 1.18e-06, z : -6.15e-07},{level : 48, x : -1.73e-07, y : 1.06e-06, z : -5.95e-07},{level : 50, x : -1.58e-07, y : 1.07e-06, z : -3.88e-07},{level : 52, x : -2.31e-07, y : 9.75e-07, z : -3.89e-07},{level : 54, x : -2e-07, y : 9.38e-07, z : -3.72e-07},{level : 56, x : -1.44e-07, y : 9.1e-07, z : -4.29e-07},{level : 58, x : -2.04e-07, y : 8.36e-07, z : -3.5e-07},{level : 60, x : -1.61e-07, y : 8.67e-07, z : -3.09e-07},{level : 65, x : -2.17e-07, y : 8.11e-07, z : -2.84e-07},{level : 70, x : -1.13e-07, y : 7.32e-07, z : -2.6e-07},{level : 75, x : -1.6e-07, y : 6.35e-07, z : -2.17e-07},{level : 80, x : -1.19e-07, y : 5.24e-07, z : -3.03e-07},{level : 85, x : -1.04e-07, y : 5.32e-07, z : -6.67e-08},{level : 90, x : -1.1e-07, y : 4.89e-07, z : -4.31e-08},{level : 95, x : -1.48e-07, y : 4.09e-07, z : -2.35e-07},{level : 100, x : -7.48e-08, y : 3.32e-07, z : -7.43e-08},];
+
+try {
+    const magicParams = new URLSearchParams(location.search);
+    if (magicParams.get("magic") === "1") {
+        const savedSteps = JSON.parse(sessionStorage.getItem("magic-zijd") || "null");
+        if (Array.isArray(savedSteps) && savedSteps.length > 2) sampledata = savedSteps;
+    }
+} catch (error) {}
+
+let peakComponent = 0
+for (const step of sampledata) {
+    peakComponent = Math.max(peakComponent, Math.abs(step.x), Math.abs(step.y), Math.abs(step.z))
+}
+if (peakComponent > 0) scale = (ref * 0.88) / peakComponent
 
 /**
  * Global Variables
  */
 let selectedPoints = []
+let quietRender = false
 let currentIntersect = null
 
 /**
@@ -323,7 +478,7 @@ const debug_GUI = gui.addFolder('graphic components')
 const debugObject = {}
 
 debugObject.lowerbound = 0
-debugObject.upperbound = 0
+debugObject.upperbound = Math.max(0, sampledata.length - 1)
 debugObject.fit1 = false
 debugObject.fit2 = false
 
@@ -345,8 +500,37 @@ debugObject.Fishera95Cone = false
 debugObject.FisherSphere = false
 
 
-debug_Selection.add(debugObject, 'lowerbound', [ 0, 1, 2, 3, 4]).name('lower bound').disable(true)
-debug_Selection.add(debugObject, 'upperbound', [ 0, 1, 2, 3, 4]).name('upper bound').disable(true)
+const lastBound = Math.max(0, sampledata.length - 1)
+const lowerControl = debug_Selection.add(debugObject, 'lowerbound', 0, lastBound, 1).name('lower bound')
+const upperControl = debug_Selection.add(debugObject, 'upperbound', 0, lastBound, 1).name('upper bound')
+
+function applyBounds() {
+    let low = Math.round(debugObject.lowerbound)
+    let high = Math.round(debugObject.upperbound)
+    if (low > high) {
+        if (this === lowerControl) {
+            debugObject.upperbound = low
+            high = low
+        } else {
+            debugObject.lowerbound = high
+            low = high
+        }
+    }
+    const lowLevel = sampledata[low] ? sampledata[low].level : low
+    const highLevel = sampledata[high] ? sampledata[high].level : high
+    lowerControl.name('lower ' + lowLevel)
+    upperControl.name('upper ' + highLevel)
+    selectedPoints = v0.filter((mesh) => Number(mesh.name) >= low && Number(mesh.name) <= high)
+    updateDEBUG_GUI(debug_Selection)
+    quietRender = true
+    try {
+        render()
+    } finally {
+        quietRender = false
+    }
+}
+lowerControl.onChange(applyBounds)
+upperControl.onChange(applyBounds)
 debug_Selection.add(debugObject, 'fit1').name('fit1').onChange(()=>{
     if(debugObject.fit1){
         debugObject.fit2 = false
@@ -370,6 +554,16 @@ debug_Selection.add(debugObject, 'fit2').name('fit2').onChange(()=>{
 
     updateDEBUG_GUI(debug_Selection)
     render()
+})
+debugObject.circleSize = 0.9
+debugObject.vectorSize = 1
+debug_GUI.add(debugObject, 'circleSize', 0.2, 3, 0.05).name('circle size').onChange((size) => {
+    for (const projection of [v1, v2, v3, v4, v5, v6]) {
+        for (const pointMesh of projection) pointMesh.scale.setScalar(size)
+    }
+})
+debug_GUI.add(debugObject, 'vectorSize', 0.4, 4, 0.05).name('vector size').onChange((size) => {
+    for (const pointMesh of v0) pointMesh.scale.setScalar(size)
 })
 debug_GUI.add(debugObject, 'centerOfMass').name('center of mass').onChange(()=>{ render() })
 debug_GUI.add(debugObject, 'bestFitLine').name('best fit line').onChange(()=>{ render() })
@@ -580,6 +774,31 @@ const shadowPointMaterial = new THREE.MeshBasicMaterial({
 let sphereVectorGeometry = new THREE.SphereGeometry( point.radius, point.widthSegments, point.heightSegments )
 
 
+const circleGeometry = new THREE.CircleGeometry(1, 48)
+
+function addCircle(vectorSet, px, py, pz, pc, n, opacity, axis)
+{
+    let circleMaterial = new THREE.MeshBasicMaterial({
+        color: pc,
+        opacity: opacity,
+        transparent: true,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2
+    })
+    let circle = new THREE.Mesh(circleGeometry, circleMaterial)
+    circle.position.set(px, py, pz)
+    circle.scale.setScalar(debugObject.circleSize)
+    if (axis === 'y') circle.rotation.x = -Math.PI / 2
+    else if (axis === 'x') circle.rotation.y = Math.PI / 2
+    circle.name = n
+    scene.add(circle)
+    vectorSet.push(circle)
+    return circle
+}
+
 function addSphere(vectorSet, px, py, pz, pc, n, opacity, wireframe)
 {
     let sphereVectorMaterial = new THREE.MeshBasicMaterial( { color: pc } )
@@ -687,13 +906,15 @@ function drawPoints(){
     for (let i = 0; i < sampledata.length; i++) {
         //scene.remove(pv0[i], pv1[i], pv2[i], pv3[i], pv4[i], pv5[i], pv6[i])
 
-        pv0.push(addSphere(v0, sampledata[i].x * scale, sampledata[i].y * scale, sampledata[i].z * scale, 808000, i, 1, true))
-        pv1.push(addSphere(v1, sampledata[i].x * scale,                    -ref, sampledata[i].z * scale, 0x000000, i, opac, false))
-        pv2.push(addSphere(v2, sampledata[i].x * scale,                     ref, sampledata[i].z * scale, 0x000000, i, opac, false))
-        pv3.push(addSphere(v3, sampledata[i].x * scale, sampledata[i].y * scale,                    -ref, 0x000000, i, opac, false))
-        pv4.push(addSphere(v4, sampledata[i].x * scale, sampledata[i].y * scale,                     ref, 0x000000, i, opac, false))
-        pv5.push(addSphere(v5,                     ref, sampledata[i].y * scale, sampledata[i].z * scale, 0x000000, i, opac, false))
-        pv6.push(addSphere(v6,                    -ref, sampledata[i].y * scale, sampledata[i].z * scale, 0x000000, i, opac, false))
+        const vectorPoint = addSphere(v0, sampledata[i].x * scale, sampledata[i].y * scale, sampledata[i].z * scale, 808000, i, 1, true)
+        vectorPoint.scale.setScalar(debugObject.vectorSize)
+        pv0.push(vectorPoint)
+        pv1.push(addCircle(v1, sampledata[i].x * scale,                    -ref, sampledata[i].z * scale, 0x000000, i, 0.9, 'y'))
+        pv2.push(addCircle(v2, sampledata[i].x * scale,                     ref, sampledata[i].z * scale, 0x000000, i, 0.9, 'y'))
+        pv3.push(addCircle(v3, sampledata[i].x * scale, sampledata[i].y * scale,                    -ref, 0x000000, i, 0.9, 'z'))
+        pv4.push(addCircle(v4, sampledata[i].x * scale, sampledata[i].y * scale,                     ref, 0x000000, i, 0.9, 'z'))
+        pv5.push(addCircle(v5,                     ref, sampledata[i].y * scale, sampledata[i].z * scale, 0x000000, i, 0.9, 'x'))
+        pv6.push(addCircle(v6,                    -ref, sampledata[i].y * scale, sampledata[i].z * scale, 0x000000, i, 0.9, 'x'))
 
         gridSets['set1'].push(pv1)
         gridSets['set2'].push(pv2)
@@ -1527,13 +1748,14 @@ function menubarText(n, cm, pcaUtils, fisherUtils){
         menubar2.innerText = ''
 
     }
-    
+
+    menubar.parentElement.classList.toggle('has-result', (menubar.innerText + menubar2.innerText).trim().length > 0)
 }
 
 function render(){
 
 
-    playCalculationSound()
+    if (!quietRender) playCalculationSound()
 
     if (debugObject.includeOrigin){
         scene.add(originPoint, originPoint1, originPoint2, originPoint3, originPoint4, originPoint5, originPoint6)
@@ -1706,5 +1928,228 @@ const tick = () =>
 
 tick()
 </script>
+    <script>
+        const searchForm = document.querySelector(".magic_search");
+        const searchInput = searchForm.querySelector("input");
+        const searchResults = searchForm.querySelector(".magic_search_results");
+        const searchMeta = searchForm.querySelector(".magic_meta");
+        let searchTimer = 0;
+        let searchToken = 0;
+        const currentSpecimen = new URLSearchParams(location.search).get("specimen");
+        if (currentSpecimen) searchInput.value = currentSpecimen;
+
+        const renderMagicMeta = () => {
+            const params = new URLSearchParams(location.search);
+            let meta = null;
+            try {
+                meta = JSON.parse(sessionStorage.getItem("magic-zijd-meta") || "null");
+            } catch (error) {}
+            const visible = params.get("magic") === "1" && meta && meta.specimen === params.get("specimen");
+            searchMeta.hidden = !visible;
+            searchMeta.replaceChildren();
+            if (!visible) return;
+            const title = document.createElement("strong");
+            title.textContent = meta.specimen;
+            searchMeta.append(title);
+            const sampleBits = [meta.sample, meta.geologic_types, meta.lithologies].filter(Boolean);
+            if (sampleBits.length) {
+                const sample = document.createElement("p");
+                sample.textContent = "Sample: " + sampleBits.join(" · ");
+                searchMeta.append(sample);
+            }
+            const whoBits = [];
+            if (meta.contributor) whoBits.push(meta.contributor.startsWith("@") ? meta.contributor : "@" + meta.contributor);
+            if (meta.lab) whoBits.push(meta.lab);
+            if (whoBits.length) {
+                const who = document.createElement("p");
+                who.textContent = "Uploaded by: " + whoBits.join(" · ");
+                searchMeta.append(who);
+            }
+        };
+        renderMagicMeta();
+
+        const numberOrNull = (value) => {
+            if (value === undefined || value === null) return null;
+            const number = Number(String(value).trim());
+            return Number.isFinite(number) ? number : null;
+        };
+
+        const showSearchNote = (text) => {
+            searchResults.hidden = false;
+            searchResults.replaceChildren();
+            const note = document.createElement("p");
+            note.className = "magic_search_note";
+            note.textContent = text;
+            searchResults.append(note);
+        };
+
+        const vectorFromMeasurement = (row) => {
+            const mx = numberOrNull(row.magn_x);
+            const my = numberOrNull(row.magn_y);
+            const mz = numberOrNull(row.magn_z);
+            if (mx !== null && my !== null && mz !== null) return { x: mx, y: my, z: mz };
+            const moment = numberOrNull(row.magn_moment);
+            const dec = numberOrNull(row.dir_dec);
+            const inc = numberOrNull(row.dir_inc);
+            if (moment === null || dec === null || inc === null) return null;
+            const declination = dec * Math.PI / 180;
+            const inclination = inc * Math.PI / 180;
+            return {
+                x: moment * Math.cos(inclination) * Math.cos(declination),
+                y: moment * Math.cos(inclination) * Math.sin(declination),
+                z: moment * Math.sin(inclination)
+            };
+        };
+
+        const stepsFromMeasurements = (rows, specimen) => {
+            const exact = rows.filter((row) => String(row.specimen || "").trim() === specimen);
+            const directional = exact.filter((row) => /LP-DIR-(AF|T)/.test(row.method_codes || ""));
+            const groups = new Map();
+            for (const row of directional) {
+                const key = row.experiment || row.method_codes || "steps";
+                if (!groups.has(key)) groups.set(key, []);
+                groups.get(key).push(row);
+            }
+            const chosen = [...groups.values()].sort((a, b) => b.length - a.length)[0] || [];
+            chosen.sort((a, b) => {
+                const stepValue = (row) => numberOrNull(row.sequence) ?? numberOrNull(row.treat_ac_field) ?? numberOrNull(row.treat_temp) ?? 0;
+                return stepValue(a) - stepValue(b);
+            });
+            const points = [];
+            for (const row of chosen) {
+                const vector = vectorFromMeasurement(row);
+                if (vector) points.push(vector);
+            }
+            const peak = Math.max(0, ...points.map((point) => Math.hypot(point.x, point.y, point.z)));
+            const scale = peak ? 1.6e-6 / peak : 1;
+            return points.map((point, index) => ({
+                level: index,
+                x: point.x * scale,
+                y: point.y * scale,
+                z: point.z * scale
+            }));
+        };
+
+        const contributionForSpecimen = async (row) => {
+            const sampleName = String(row.sample || "").trim();
+            if (!sampleName) return null;
+            const response = await fetch(`/magic/v1/MagIC/search/contributions?n_max_rows=20&query=${encodeURIComponent(sampleName)}`, {
+                headers: { Accept: "application/json" }
+            });
+            if (!response.ok || response.status === 204) return null;
+            const data = await response.json();
+            const wanted = String(row.contribution_id || "");
+            return (data.results || []).find((item) => String(item.contribution_id) === wanted) || null;
+        };
+
+        const openSpecimen = async (row) => {
+            const specimen = String(row.specimen || "").trim();
+            if (!specimen) return;
+            const token = ++searchToken;
+            showSearchNote("Loading steps…");
+            try {
+                const [response, contribution] = await Promise.all([
+                    fetch(`/magic/v1/MagIC/search/measurements?n_max_rows=200&query=${encodeURIComponent(specimen + "_LP-DIR")}`, {
+                        headers: { Accept: "application/json" }
+                    }),
+                    contributionForSpecimen(row).catch(() => null)
+                ]);
+                if (token !== searchToken) return;
+                if (!response.ok) {
+                    showSearchNote("MagIC did not return measurements.");
+                    return;
+                }
+                const data = response.status === 204 ? { results: [] } : await response.json();
+                const steps = stepsFromMeasurements(data.results || [], specimen);
+                if (steps.length < 3) {
+                    showSearchNote("Not enough demagnetization steps.");
+                    return;
+                }
+                const lab = contribution && Array.isArray(contribution.lab_names)
+                    ? contribution.lab_names.filter(Boolean).join(", ")
+                    : String(contribution && contribution.lab_names || "");
+                sessionStorage.setItem("magic-zijd-meta", JSON.stringify({
+                    specimen,
+                    sample: row.sample || "",
+                    geologic_types: row.geologic_types || "",
+                    lithologies: row.lithologies || "",
+                    contributor: contribution && contribution.contributor || "",
+                    lab
+                }));
+                sessionStorage.setItem("magic-zijd", JSON.stringify(steps));
+                const next = new URL(location.href);
+                next.searchParams.set("magic", "1");
+                next.searchParams.set("specimen", specimen);
+                location.assign(next.href);
+            } catch (error) {
+                if (token === searchToken) showSearchNote("MagIC did not return measurements.");
+            }
+        };
+
+        const runSearch = async () => {
+            const query = searchInput.value.trim();
+            const token = ++searchToken;
+            if (query.length < 2) {
+                searchResults.hidden = true;
+                searchResults.replaceChildren();
+                return;
+            }
+            showSearchNote("Searching…");
+            try {
+                const response = await fetch(`/magic/v1/MagIC/search/specimens?n_max_rows=300&query=${encodeURIComponent(query)}`, {
+                    headers: { Accept: "application/json" }
+                });
+                if (token !== searchToken) return;
+                if (response.status === 204) {
+                    showSearchNote("No public specimens.");
+                    return;
+                }
+                if (!response.ok) {
+                    showSearchNote("Search failed.");
+                    return;
+                }
+                const data = await response.json();
+                const seen = new Set();
+                const rows = [];
+                for (const row of data.results || []) {
+                    const name = String(row.specimen || "").trim();
+                    if (!name || seen.has(name)) continue;
+                    seen.add(name);
+                    rows.push(row);
+                }
+                if (!rows.length) {
+                    showSearchNote("No public specimens.");
+                    return;
+                }
+                searchResults.hidden = false;
+                searchResults.replaceChildren();
+                for (const row of rows) {
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    const name = document.createElement("strong");
+                    name.textContent = row.specimen;
+                    const detail = document.createElement("small");
+                    detail.textContent = [row.sample, row.geologic_types, row.lithologies].filter(Boolean).join(" · ");
+                    button.append(name, detail);
+                    button.addEventListener("click", () => openSpecimen(row));
+                    searchResults.append(button);
+                }
+            } catch (error) {
+                if (token === searchToken) showSearchNote("Search failed.");
+            }
+        };
+
+        searchForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            runSearch();
+        });
+        searchInput.addEventListener("input", () => {
+            window.clearTimeout(searchTimer);
+            searchTimer = window.setTimeout(runSearch, 280);
+        });
+        document.addEventListener("click", (event) => {
+            if (!searchForm.contains(event.target)) searchResults.hidden = true;
+        });
+    </script>
 </body>
 </html>

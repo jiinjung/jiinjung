@@ -15,7 +15,9 @@
         </svg>
         <span class="playground_home_label">Home</span>
     </a>
-
+    <form class="playground_find" role="search">
+        <input class="playground_find_input" type="search" name="q" placeholder="Search" aria-label="Search playground" autocomplete="off" enterkeyhint="search">
+    </form>
     <button id="menubar" class="menubar" type="button" aria-label="Toggle playground menu" aria-controls="playground-sidenav" aria-expanded="false">
         <span class="menubar_text" aria-hidden="true">›</span>
     </button>
@@ -75,6 +77,13 @@
             <span class="thumbnail_text">
                 <strong>Microscopy</strong>
                 <span>#samplepreparation #laboratory #extraterrestrialmaterials</span>
+            </span>
+        </button>
+        <button type="button" class="thumbnail_div" data-src="apps/lunar-mineral-mapper/index.html" aria-pressed="false">
+            <img class="thumbnail_img" src="thumbnail/lunar-mineral-mapper.png" alt="">
+            <span class="thumbnail_text">
+                <strong>Lunar Mineral Mapper</strong>
+                <span>#lunar #minerals #ml #segmentation #unet #sem #basalt</span>
             </span>
         </button>
         <button type="button" class="thumbnail_div" data-src="apps/aresian.html" aria-pressed="false">
@@ -172,6 +181,52 @@
         syncChrome();
         setSidebarOpen(false);
         mobileQuery.addEventListener("change", syncChrome);
+
+        const findForm = document.querySelector(".playground_find");
+        const findInput = findForm.querySelector("input");
+        const originalOrder = [...thumbnails];
+
+        const rankThumbnail = (button, query) => {
+            const title = button.querySelector("strong").textContent.toLowerCase();
+            const tags = button.querySelector(".thumbnail_text span").textContent.toLowerCase();
+            const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+            if (!terms.length) return 0;
+            let score = 0;
+            for (const term of terms) {
+                if (title.includes(term)) score += title.startsWith(term) ? 5 : 3;
+                else if (tags.includes(term)) score += 1;
+                else return -1;
+            }
+            return score;
+        };
+
+        const applyFind = () => {
+            const query = findInput.value.trim();
+            const ranked = originalOrder.map((button, index) => ({
+                button,
+                index,
+                score: query ? rankThumbnail(button, query) : 0
+            }));
+            ranked.sort((a, b) => {
+                if (!query) return a.index - b.index;
+                const aMatch = a.score >= 0;
+                const bMatch = b.score >= 0;
+                if (aMatch !== bMatch) return aMatch ? -1 : 1;
+                if (b.score !== a.score) return b.score - a.score;
+                return a.index - b.index;
+            });
+            for (const item of ranked) {
+                item.button.classList.toggle("is-dimmed", Boolean(query) && item.score < 0);
+                sidenav.append(item.button);
+            }
+        };
+
+        findForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            applyFind();
+        });
+        findInput.addEventListener("input", applyFind);
+
     </script>
 </body>
 </html>
