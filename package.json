@@ -9,7 +9,7 @@
   },
   "devDependencies": {
     "tailwindcss": "^3.2.4",
-    "vite": "^4.0.4"
+    "vite": "^6.4.6"
   },
   "dependencies": {
     "@vercel/analytics": "^1.0.1",
